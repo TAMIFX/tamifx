@@ -67,7 +67,7 @@ header{position:relative}.bal select{width:auto;padding:4px 6px;font-size:12px;m
 <section data-view="login" class="auth">
  <div class="card"><h1>Log in</h1>
  <form id="f-login" novalidate>
-  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input class="hp" name="hp_field_x" tabindex="-1" autocomplete="new-password" aria-hidden="true">
   <label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email" required>
   <label for="l-pw">Password</label><input id="l-pw" name="password" type="password" autocomplete="current-password" required>
   <div class="err" role="alert"></div><button class="btn" type="submit">Log in</button>
@@ -80,7 +80,7 @@ header{position:relative}.bal select{width:auto;padding:4px 6px;font-size:12px;m
 <section data-view="signup" class="auth" hidden>
  <div class="card"><h1>Create your account</h1><p class="sub">Start with a free demo account. The real account unlocks after KYC.</p>
  <form id="f-signup" novalidate>
-  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input class="hp" name="hp_field_x" tabindex="-1" autocomplete="new-password" aria-hidden="true">
   <label for="s-name">Full name (as on your ID)</label><input id="s-name" name="full_name" autocomplete="name" maxlength="80" required>
   <label for="s-email">Email</label><input id="s-email" name="email" type="email" autocomplete="email" required>
   <div class="g2"><div><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel" placeholder="+265…" maxlength="20" autocomplete="tel" required></div>
@@ -193,7 +193,7 @@ var V={email:function(e){return /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(
  name:function(n){return n.length>=2&&n.length<=80&&/^[\p{L}\p{M}'’. -]+$/u.test(n);},
  phone:function(p){return /^\+?[0-9 ]{7,18}$/.test(p);}};
 function errText(e){var m=(e&&e.message)||"Something went wrong. Please try again.";
- if(/Invalid API key/i.test(m))return "Invalid API key. This page uses project "+C.SUPABASE_URL.replace(/^https:\/\/|\.supabase\.co.*$/g,"")+" (file v6). The key does not belong to that project.";
+ if(/Invalid API key/i.test(m))return "Invalid API key. This page uses project "+C.SUPABASE_URL.replace(/^https:\/\/|\.supabase\.co.*$/g,"")+" (file v10). The key does not belong to that project.";
  if(/Invalid login/i.test(m))return "Invalid email or password.";
  if(/not confirmed/i.test(m))return "Please confirm your email first. Check your inbox and spam folder.";
  if(/failed to fetch|networkerror|load failed/i.test(m))return "Cannot reach Supabase. Check the URL in CONFIG and your internet connection.";
@@ -279,16 +279,17 @@ document.addEventListener("click",function(e){if(!$("np").contains(e.target))$("
 /* ---- auth forms ---- */
 var fails=+ss("tx_f")||0,until=+ss("tx_u")||0;
 $("f-login").onsubmit=async function(e){
- e.preventDefault();var f=e.target,b=f.querySelector("button");clr(f);if(f.website.value)return;if(NOCFG)return msg(f,"err","Supabase is not set up yet. Paste your Supabase URL and anon key into the CONFIG line of index.html.");
+ e.preventDefault();var f=e.target,b=f.querySelector("button");clr(f);if(NOCFG)return msg(f,"err","Supabase is not set up yet. Paste your Supabase URL and anon key into the CONFIG line of index.html.");
  if(Date.now()<until){msg(f,"err","Too many attempts. Try again in a minute.");return;}
  var em=f.email.value.trim().toLowerCase();
  if(!V.email(em)||!f.password.value){msg(f,"err","Enter a valid email and your password.");return;}
- b.disabled=true;var r=await sb.auth.signInWithPassword({email:em,password:f.password.value});b.disabled=false;
+ b.disabled=true;b.textContent="Logging in…";var r;try{r=await sb.auth.signInWithPassword({email:em,password:f.password.value});}catch(x){r={error:x};}b.disabled=false;b.textContent="Log in";
  if(r.error){fails++;if(fails>=5){until=Date.now()+60000;ss("tx_u",until);fails=0;}ss("tx_f",fails);msg(f,"err",errText(r.error));$("resend").hidden=!/not confirmed/i.test(r.error.message);return;}
- fails=0;ss("tx_f",0);f.reset();
+ fails=0;ss("tx_f",0);msg(f,"err","");f.reset();
+ setTimeout(function(){if(!S.user)msg(f,"err","Signed in, but the page did not open your account. Pull down to refresh the page.");},8000);
 };
 $("f-signup").onsubmit=async function(e){
- e.preventDefault();var f=e.target,b=f.querySelector("button");clr(f);if(f.website.value)return;if(NOCFG)return msg(f,"err","Supabase is not set up yet. Paste your Supabase URL and anon key into the CONFIG line of index.html.");
+ e.preventDefault();var f=e.target,b=f.querySelector("button");clr(f);if(f.hp_field_x.value)return;if(NOCFG)return msg(f,"err","Supabase is not set up yet. Paste your Supabase URL and anon key into the CONFIG line of index.html.");
  var nm=f.full_name.value.trim().replace(/\s+/g," "),em=f.email.value.trim().toLowerCase(),ph=f.phone.value.trim(),pw=f.password.value;
  if(!V.name(nm))return msg(f,"err","Enter your full name (letters only).");
  if(!V.email(em))return msg(f,"err","Enter a valid email address.");
