@@ -1,5 +1,5 @@
 {
-  "name": "TAMIFX – Trade Synthetic Markets",
+  "name": "TAMIFX \u2013 Trade Synthetic Markets",
   "short_name": "TAMIFX",
   "description": "Trade synthetic markets 24/7. Practise free on demo.",
   "start_url": "./",
@@ -8,7 +8,23 @@
   "background_color": "#f4f7fb",
   "theme_color": "#14b8a6",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
