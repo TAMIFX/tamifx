@@ -165,7 +165,7 @@ header{position:relative}.bal select{width:auto;padding:4px 6px;font-size:12px;m
 </main>
 </section>
 <footer>Risk warning: trading carries a high level of risk and you can lose all of your capital. Only trade with money you can afford to lose.</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 (function(){
 var bn=document.getElementById("banner");
@@ -193,6 +193,7 @@ var V={email:function(e){return /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(
  name:function(n){return n.length>=2&&n.length<=80&&/^[\p{L}\p{M}'’. -]+$/u.test(n);},
  phone:function(p){return /^\+?[0-9 ]{7,18}$/.test(p);}};
 function errText(e){var m=(e&&e.message)||"Something went wrong. Please try again.";
+ if(/Invalid API key/i.test(m))return "Invalid API key. This page uses project "+C.SUPABASE_URL.replace(/^https:\/\/|\.supabase\.co.*$/g,"")+" (file v6). The key does not belong to that project.";
  if(/Invalid login/i.test(m))return "Invalid email or password.";
  if(/not confirmed/i.test(m))return "Please confirm your email first. Check your inbox and spam folder.";
  if(/failed to fetch|networkerror|load failed/i.test(m))return "Cannot reach Supabase. Check the URL in CONFIG and your internet connection.";
