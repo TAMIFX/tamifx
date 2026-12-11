@@ -340,7 +340,10 @@ $("info").onclick=async function(e){
   e.target.disabled=true;e.target.textContent="Uploading…";
   for(var i=0;i<2;i++){var r=await sb.storage.from("kyc").upload(S.user.id+"/"+(i?"selfie":"id")+"-"+Date.now()+"-"+fs[i].name.replace(/[^\w.]/g,""),fs[i]);
    if(r.error){er.textContent="Upload failed: "+r.error.message;e.target.disabled=false;e.target.textContent="Upload documents";return;}}
-  e.target.textContent="Uploaded";toast("Documents uploaded. We will review them soon.");}
+  var sk=await sb.rpc("submit_kyc");
+  if(sk.error){er.textContent="Files uploaded, but we could not send them for review: "+sk.error.message+". Please try again.";e.target.disabled=false;e.target.textContent="Upload documents";return;}
+  if(S.profile&&S.profile.kyc_status!=="approved")S.profile.kyc_status="pending";
+  e.target.textContent="Sent for review";toast("Documents sent. We will review them within 1 to 2 working days.");}
 };
 $("av").onclick=function(e){e.stopPropagation();$("um").hidden=!$("um").hidden;$("um-n").textContent=(S.profile&&S.profile.full_name)||"Account";};
 $("um").onclick=function(e){if(e.target.closest("a"))$("um").hidden=true;};
