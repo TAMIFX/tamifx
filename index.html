@@ -61,10 +61,27 @@ header{position:relative}.bal select{width:auto;padding:4px 6px;font-size:12px;m
 .bnav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--text);padding-bottom:env(safe-area-inset-bottom,0px);z-index:40}
 .bnav a{flex:1;text-align:center;padding:10px 0 8px;color:var(--muted);text-decoration:none;font-size:12px}.bnav a span{display:block;font-size:20px}.bnav a.on{color:var(--bg);font-weight:700}
 body.in{padding-bottom:70px}
+header{background:var(--panel);box-shadow:0 1px 0 var(--line)}
+.mb{background:transparent;border:0;color:var(--text);font-size:24px;padding:4px 8px;font-weight:400}
+.dw{position:fixed;inset:0;z-index:80;visibility:hidden}.dw.op{visibility:visible}
+.dw .sh{position:absolute;inset:0;background:rgba(10,15,25,.45);opacity:0;transition:opacity .25s}.dw.op .sh{opacity:1}
+.dw .pn{position:absolute;top:0;bottom:0;left:0;width:min(300px,84vw);background:var(--panel);overflow:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px 24px;transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.dw.op .pn{transform:none}.dw .lg{font-size:22px;font-weight:800;margin:0 8px 18px}.dw .lg b{color:var(--accent)}
+.dw a,.dw summary{display:flex;align-items:center;gap:14px;padding:13px 10px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px;cursor:pointer;list-style:none}
+.dw a i,.dw summary i{font-style:normal;width:22px;text-align:center}.dw a.on{background:var(--bg);font-weight:600}
+.dw summary::after{content:"⌄";margin-left:auto;transition:transform .2s}.dw details[open] summary::after{transform:rotate(180deg)}
+.dw details a{padding-left:46px;font-size:14px;color:var(--muted)}.dw .pt{margin-top:14px;justify-content:center;background:var(--accent);color:#fff;font-weight:700}
+.info{max-width:640px;margin:0 auto;padding:20px 16px 100px}.info h1{font-size:24px;margin:0 0 6px}.info p,.info li{color:var(--muted);font-size:15px;line-height:1.6}
+.info details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}.info summary{font-weight:600;cursor:pointer}
+.info dl dt{font-weight:600;margin-top:12px}.info dl dd{margin:2px 0 0;color:var(--muted)}
+[data-view]:not([hidden]){animation:vin .32s ease-out}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.acc{transition:transform .15s}.acc:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
+<button class="mb" id="mb" type="button" aria-label="Open menu" hidden>☰</button>
 <div class="logo">TAMI<b>FX</b></div>
 <nav id="nav" hidden><a href="#/trade" data-go="trade">Trade</a><a href="#/profile" data-go="profile">Profile</a></nav>
 <div class="who" id="who" hidden>
@@ -154,6 +171,15 @@ body.in{padding-bottom:70px}
  <button class="btn alt" id="b-out" type="button">Log out</button>
 </section>
 
+<div class="dw" id="dw" aria-hidden="true"><div class="sh" data-close></div><div class="pn" role="navigation">
+ <div class="lg">TAMI<b>FX</b></div>
+ <a href="#/home"><i>⌂</i>Home</a><a href="#/home"><i>👤</i>Accounts</a><a href="#/deposit"><i>⬇</i>Deposit</a><a href="#/withdraw"><i>⬆</i>Withdraw</a><a href="#/transfer"><i>⇄</i>Transfer</a><a href="#/trade"><i>📈</i>Trades</a>
+ <details><summary><i>🧰</i>Trading tools</summary><a href="#/guide">Contract guide</a><a href="#/trade">Profit table</a></details>
+ <details><summary><i>📚</i>Learn</summary><a href="#/learn">Synthetic indices explained</a><a href="#/risk">Risk disclosure</a></details>
+ <details><summary><i>💬</i>Support hub</summary><a href="#/faq">FAQ</a><a href="#/profile">Account settings</a></details>
+ <a class="pt" href="#/partner">🤝 Become a partner</a>
+</div></div>
+<section data-view="info" class="info" hidden id="info"></section>
 <!-- HOME -->
 <section data-view="home" class="home" hidden>
  <h1 id="h-hi">Welcome</h1>
@@ -163,7 +189,7 @@ body.in{padding-bottom:70px}
   <button class="wide dk" type="button" data-to="trade">Open trading terminal</button></div>
  <div class="sec"><h3>Markets</h3><div id="h-mk"><div class="mrow"><span>Loading…</span></div></div></div>
 </section>
-<nav class="bnav" id="bnav" hidden><a href="#/home" data-go="home"><span>⌂</span>Home</a><a href="#/trade" data-go="trade"><span>📈</span>Trade</a><a href="#/profile" data-go="profile"><span>👤</span>Profile</a></nav>
+<nav class="bnav" id="bnav" hidden><a href="#/home" data-go="home"><span>⌂</span>Home</a><a href="#/trade" data-go="trade"><span>📈</span>Trade</a><a href="#/faq" data-go="faq"><span>❓</span>FAQ</a><a href="#/profile" data-go="profile"><span>👤</span>Profile</a></nav>
 
 <!-- TRADE: live terminal -->
 <section data-view="trade" hidden>
@@ -218,7 +244,7 @@ var V={email:function(e){return /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/.test(
  name:function(n){return n.length>=2&&n.length<=80&&/^[\p{L}\p{M}'’. -]+$/u.test(n);},
  phone:function(p){return /^\+?[0-9 ]{7,18}$/.test(p);}};
 function errText(e){var m=(e&&e.message)||"Something went wrong. Please try again.";
- if(/Invalid API key/i.test(m))return "Invalid API key. This page uses project "+C.SUPABASE_URL.replace(/^https:\/\/|\.supabase\.co.*$/g,"")+" (file v12). The key does not belong to that project.";
+ if(/Invalid API key/i.test(m))return "Invalid API key. This page uses project "+C.SUPABASE_URL.replace(/^https:\/\/|\.supabase\.co.*$/g,"")+" (file v13). The key does not belong to that project.";
  if(/Invalid login/i.test(m))return "Invalid email or password.";
  if(/not confirmed/i.test(m))return "Please confirm your email first. Check your inbox and spam folder.";
  if(/failed to fetch|networkerror|load failed/i.test(m))return "Cannot reach Supabase. Check the URL in CONFIG and your internet connection.";
@@ -232,17 +258,32 @@ function setTheme(t){document.documentElement.setAttribute("data-theme",t);ls("t
 document.documentElement.setAttribute("data-theme",ls("tx_theme")||"light");
 $("thm").onclick=function(){var cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark");setTheme(cur==="dark"?"light":"dark");};
 
+/* ---- menu + info pages ---- */
+function openDw(){$("dw").classList.add("op");$("dw").setAttribute("aria-hidden","false");}
+function closeDw(){$("dw").classList.remove("op");$("dw").setAttribute("aria-hidden","true");}
+$("mb").onclick=openDw;$("dw").querySelector("[data-close]").onclick=closeDw;
+var SOON="<p>This opens once your real account is approved (KYC) and payments go live. You will get a notification here when it is ready. Until then, practise freely on your demo account.</p><button class='btn' type='button' onclick=\"location.hash='#/home'\">Back to accounts</button>";
+var PG={
+ deposit:"<h1>Deposit</h1>"+SOON, withdraw:"<h1>Withdraw</h1>"+SOON, transfer:"<h1>Transfer between accounts</h1>"+SOON,
+ guide:"<h1>Contract guide</h1><p>Every contract runs for a set number of ticks. If your prediction is right when it ends, you receive the payout shown before you buy. If not, you lose your stake.</p><dl><dt>Rise / Fall</dt><dd>Will the last tick be higher or lower than the entry price?</dd><dt>Higher / Lower</dt><dd>Will the last tick finish above or below a barrier you set away from the entry price?</dd><dt>Even / Odd</dt><dd>Will the last digit of the final price be even or odd?</dd><dt>Digits match / differ</dt><dd>Will the last digit equal the number you pick, or be any other number?</dd><dt>Digits over / under</dt><dd>Will the last digit be above or below the number you pick?</dd></dl>",
+ learn:"<h1>Synthetic indices explained</h1><p>Synthetic indices are prices generated by a computer program to behave like a real market. They are not linked to any company, currency or world event, so they move 24 hours a day, 7 days a week, including weekends.</p><p>Each index has its own speed of movement. Start on the demo account to learn how a market behaves before risking real money.</p>",
+ risk:"<h1>Risk disclosure</h1><p>Trading these contracts carries a high level of risk. You can lose your whole stake on every trade, and losses can add up quickly.</p><ul><li>Only trade money you can afford to lose.</li><li>Past results do not predict future results.</li><li>Set yourself a daily limit and stop when you reach it.</li><li>If trading stops being fun or you chase losses, take a break and talk to someone you trust.</li></ul>",
+ faq:"<h1>FAQ</h1><details><summary>Is the demo account free?</summary><p>Yes. It uses virtual money, and you can reset its balance from your profile at any time.</p></details><details><summary>How do I unlock the real account?</summary><p>Complete KYC (identity verification). Once it is approved, the real account opens in the account switcher at the top.</p></details><details><summary>When are markets open?</summary><p>Synthetic markets run 24/7, including weekends and holidays.</p></details><details><summary>I forgot my password</summary><p>Log out, tap “Forgot password?” on the login page and follow the link sent to your email.</p></details><details><summary>Is my money at risk?</summary><p>On demo, no. On the real account, yes: you can lose all of your stake. Read the risk disclosure before you start.</p></details>",
+ partner:"<h1>Become a partner</h1><p>Our partner programme for people who introduce new traders to TAMIFX is being prepared. Partners will get a personal referral link and a dashboard showing their referrals.</p><p>We will announce it in your notifications when it opens.</p>"
+};
+
 /* ---- router ---- */
 function route(){
  var n=location.hash.replace(/^#\/?/,"").split("?")[0];
  if(S.recovering)n="reset";
  else if(n==="reset")n=S.user?"home":"login";
  else if(!S.user){if(["login","signup","forgot"].indexOf(n)<0)n="login";}
- else if(["home","trade","profile"].indexOf(n)<0)n="home";
+ else if(["home","trade","profile"].indexOf(n)<0&&!PG[n])n="home";
  if(location.hash!=="#/"+n)rs(null,"","#/"+n);
- document.querySelectorAll("[data-view]").forEach(function(v){v.hidden=v.dataset.view!==n;});
+ var vw=PG[n]?"info":n;if(PG[n])$("info").innerHTML=PG[n];closeDw();document.querySelectorAll(".dw a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#/"+n);});
+ document.querySelectorAll("[data-view]").forEach(function(v){v.hidden=v.dataset.view!==vw;});
  document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.go===n);});
- $("who").hidden=$("bnav").hidden=!S.user||S.recovering;$("nav").hidden=true;document.body.classList.toggle("in",!$("bnav").hidden);document.querySelectorAll(".bnav a").forEach(function(a){a.classList.toggle("on",a.dataset.go===n);});$("np").hidden=true;
+ $("who").hidden=$("bnav").hidden=!S.user||S.recovering;$("nav").hidden=true;$("mb").hidden=$("who").hidden;document.body.classList.toggle("in",!$("bnav").hidden);document.querySelectorAll(".bnav a").forEach(function(a){a.classList.toggle("on",a.dataset.go===n);});$("np").hidden=true;
  document.querySelectorAll("form").forEach(clr);
  if(S.flash&&n==="login"){msg($("f-login"),"err",S.flash);S.flash="";}
  if(n==="trade")TR.start();else TR.stop();
