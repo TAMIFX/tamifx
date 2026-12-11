@@ -176,7 +176,7 @@ function rs(a,b,u){try{history.replaceState(a,b,u);}catch(e){}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
 if(!window.supabase){bn.hidden=false;bn.textContent="Could not load the login library. Check your internet connection or ad blocker, then refresh.";document.querySelector('[data-view="login"]').hidden=false;return;}
 /* ======== CONFIG: public values only. NEVER put the service_role key here. ======== */
-var C={SUPABASE_URL:"https://hgjhoztrtvauphrjcage.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_cO1C65kzarJWCm16JV-hnA_pjsh4J_-",SITE_URL:"https://tamifx.github.io/tamifx"};
+var C={SUPABASE_URL:"https://esqnngnpbldzolszboul.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_cO1C65kzarJWCm16JV-hnA_pjsh4J_-",SITE_URL:"https://tamifx.github.io/tamifx"};
 var NOCFG=/YOUR-PROJECT|YOUR-ANON/.test(C.SUPABASE_URL+C.SUPABASE_ANON_KEY);
 if(NOCFG){bn.hidden=false;bn.textContent="Setup needed: add your Supabase URL and anon key to the CONFIG line near the bottom of index.html.";}
 var okS=true;try{localStorage.setItem("tx_t","1");localStorage.removeItem("tx_t");}catch(e){okS=false;}
