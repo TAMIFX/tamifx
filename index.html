@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("tx_theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<style>html{background:#f4f7fb}html[data-theme="dark"]{background:#0b1220}</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14b8a6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TAMIFX">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/webp;base64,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">
 <title>TAMIFX – Trade Synthetic Markets</title>
@@ -95,6 +103,17 @@ body.in footer{padding-bottom:96px}.ft{max-width:720px;margin:0 auto}.fb{display
 .code{font-family:ui-monospace,monospace;word-break:break-all;background:var(--bg);padding:8px;border-radius:8px;font-size:13px}
 input,select{font-size:16px}button,a,select{-webkit-tap-highlight-color:transparent}
 .tw table{min-width:520px}img{max-width:100%}
+.pm{display:grid;gap:10px;margin:14px 0}
+.pmc{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-weight:400;text-align:left;font-size:15px}
+.pmc b{display:block}.pmc small{color:var(--muted);font-size:12px}.pmc.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}.pmc:disabled{opacity:.5}
+.pmc .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px;font-weight:800}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;color:var(--text)}
+.tbs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:10px 0 16px}.tbs button{background:none;color:var(--muted);border-radius:0;padding:12px 14px;font-weight:500;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}.tbs button.on{color:var(--text);border-color:var(--accent)}
+.plan{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--panel);margin-bottom:14px}.plan h2{margin:6px 0 10px;font-size:24px;color:var(--text)}.plan h3{margin:0;color:var(--text)}.plan small{color:var(--muted)}.plan .bigb{font-size:32px;font-weight:800;margin:2px 0 12px;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.chips span{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--muted)}.chips b{color:var(--text);margin-left:4px}
+.plan ul{margin:8px 0 12px;padding-left:18px}.plan .btn.alt{color:var(--text);border-color:var(--text);font-weight:600}
+.rt{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up);margin-left:8px}
+.info select{margin-top:2px}.info h3{margin:22px 0 8px;color:var(--text)}.info h2{color:var(--text)}.info .w{color:var(--up)}.info .l{color:var(--down)}
 @media(max-width:420px){header{gap:6px;padding:10px}.logo{font-size:0;gap:0}.logo img{width:34px;height:34px}#lang{max-width:62px;padding:5px}.who{gap:6px}.bal b{font-size:14px}.bal select{max-width:96px}.ib{padding:6px 8px}.av{width:34px;height:34px}.home h1{font-size:21px}.ban h2{font-size:19px}}
 @media(min-width:900px){.home{max-width:1120px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.home>h1,.home>.ban,.home>.sec:last-child{grid-column:1/-1}.home .sec{margin:0}.ban{padding:34px 30px}.ban h2{font-size:28px}}
 @media(min-width:1024px){
@@ -203,7 +222,7 @@ input,select{font-size:16px}button,a,select{-webkit-tap-highlight-color:transpar
 
 <div class="dw" id="dw" aria-hidden="true"><div class="sh" data-close></div><div class="pn" role="navigation">
  <div class="lg"><img src="data:image/webp;base64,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" alt="">TAMI<b>FX</b></div>
- <a href="#/home"><i>⌂</i>Home</a><a href="#/home"><i>👤</i>Accounts</a><a href="#/deposit"><i>⬇</i>Deposit</a><a href="#/withdraw"><i>⬆</i>Withdraw</a><a href="#/transfer"><i>⇄</i>Transfer</a><a href="#/trade"><i>📈</i>Trades</a>
+ <a href="#/home"><i>⌂</i>Home</a><a href="#/accounts"><i>👤</i>Accounts</a><a href="#/deposit"><i>⬇</i>Deposit</a><a href="#/withdraw"><i>⬆</i>Withdraw</a><a href="#/transfer"><i>⇄</i>Transfer</a><a href="#/trade"><i>📈</i>Trades</a><a href="#/downloads"><i>📲</i>Downloads</a>
  <details><summary><i>🧰</i>Trading tools</summary><a href="#/guide">Contract guide</a><a href="#/trade">Profit table</a></details>
  <details><summary><i>📚</i>Learn</summary><a href="#/learn">Synthetic indices explained</a><a href="#/risk">Risk disclosure</a></details>
  <details><summary><i>💬</i>Support hub</summary><a href="#/faq">FAQ</a><a href="#/profile">Account settings</a></details>
@@ -300,7 +319,7 @@ function closeDw(){$("dw").classList.remove("op");$("dw").setAttribute("aria-hid
 $("mb").onclick=openDw;$("dw").querySelector("[data-close]").onclick=closeDw;
 var SOON="<p>This opens once your real account is approved (KYC) and payments go live. You will get a notification here when it is ready. Until then, practise freely on your demo account.</p><button class='btn' type='button' onclick=\"location.hash='#/home'\">Back to accounts</button>";
 var PG={
- deposit:"<h1>Deposit</h1>"+SOON, withdraw:"<h1>Withdraw</h1>"+SOON, transfer:"<h1>Transfer between accounts</h1>"+SOON,
+ downloads:"<p>Loading…</p>", deposit:"<p>Loading…</p>", withdraw:"<p>Loading…</p>", accounts:"<p>Loading…</p>", transfer:"<h1>Transfer between accounts</h1>"+SOON,
  guide:"<h1>Contract guide</h1><p>Every contract runs for a set number of ticks. If your prediction is right when it ends, you receive the payout shown before you buy. If not, you lose your stake.</p><dl><dt>Rise / Fall</dt><dd>Will the last tick be higher or lower than the entry price?</dd><dt>Higher / Lower</dt><dd>Will the last tick finish above or below a barrier you set away from the entry price?</dd><dt>Even / Odd</dt><dd>Will the last digit of the final price be even or odd?</dd><dt>Digits match / differ</dt><dd>Will the last digit equal the number you pick, or be any other number?</dd><dt>Digits over / under</dt><dd>Will the last digit be above or below the number you pick?</dd></dl>",
  learn:"<h1>Synthetic indices explained</h1><p>Synthetic indices are prices generated by a computer program to behave like a real market. They are not linked to any company, currency or world event, so they move 24 hours a day, 7 days a week, including weekends.</p><p>Each index has its own speed of movement. Start on the demo account to learn how a market behaves before risking real money.</p>",
  risk:"<h1>Risk disclosure</h1><p>Trading these contracts carries a high level of risk. You can lose your whole stake on every trade, and losses can add up quickly.</p><ul><li>Only trade money you can afford to lose.</li><li>Past results do not predict future results.</li><li>Set yourself a daily limit and stop when you reach it.</li><li>If trading stops being fun or you chase losses, take a break and talk to someone you trust.</li></ul>",
@@ -373,6 +392,9 @@ function route(){
  if(n==="profile")fillProfile();
  if(n==="home"){fillHome();loadTV();}
  if(n==="mfa")mfaView();
+ if(n==="deposit"||n==="withdraw")payInit(n);
+ if(n==="accounts")accInit();
+ if(n==="downloads")dlRender();
  if(n==="partner"&&S.user)$("p-link").textContent=C.SITE_URL+"/#/signup?ref="+S.user.id.replace(/-/g,"").slice(0,12);
  $("um").hidden=true;
  scrollTo(0,0);
@@ -385,7 +407,7 @@ sb.auth.onAuthStateChange(function(ev,session){
  else if(ev==="SIGNED_IN"&&session&&(!S.user||S.user.id!==session.user.id)){setTimeout(async function(){S.user=session.user;await loadData();route();},0);}
  else if(ev==="SIGNED_OUT"){setTimeout(function(){cleanup();route();},0);}
 });
-function cleanup(){TR.reset();S.user=S.profile=null;S.accts={};S.recovering=false;S.unread=0;if(S.chan){sb.removeChannel(S.chan);S.chan=null;}}
+function cleanup(){TR.reset();S.user=S.profile=null;S.accts={};S.live=[];S.recovering=false;S.unread=0;if(S.chan){sb.removeChannel(S.chan);S.chan=null;}}
 async function loadData(){
  try{var al=(await sb.auth.mfa.getAuthenticatorAssuranceLevel()).data;
  if(al&&al.nextLevel==="aal2"&&al.currentLevel!=="aal2"){var fc=((await sb.auth.mfa.listFactors()).data.totp||[])[0];
@@ -448,7 +470,7 @@ async function fillHome(){
 }
 $("h-acc").onclick=function(e){var b=e.target.closest("button");if(!b)return;
  if(b.dataset.acc==="demo"){S.acct="demo";ss("tx_acct","demo");renderBar();location.hash="#/trade";}
- else toast(S.profile.kyc_status==="approved"?"Deposits are coming soon.":"Complete KYC to unlock your real account and deposits.");};
+ else location.hash="#/accounts";};
 document.querySelector("[data-to='trade']").onclick=function(){location.hash="#/trade";};
 
 /* ---- auth forms ---- */
@@ -647,6 +669,166 @@ var TR=(function(){
  };
 })();
 window.draw=TR.draw;
+
+/* ---- live accounts, deposits, withdrawals ---- */
+var MWK=1750; /* TODO: set today's USD to MWK rate */
+var PAYTO={airtel:"0999 000 000",tnm:"0888 000 000"}; /* TODO: put your real Airtel Money and TNM Mpamba merchant numbers */
+var PM={
+ airtel:{n:"Airtel Money",i:"A",c:"#e4002b",t:"Instant",min:2,max:1500,mob:1},
+ tnm:{n:"TNM Mpamba",i:"M",c:"#00a651",t:"Instant",min:2,max:1500,mob:1},
+ card:{n:"Visa / Mastercard",i:"💳",c:"#1a1f71",t:"Instant",min:5,max:5000},
+ wallet:{n:"E-wallets",i:"👛",c:"#7b2d8e",t:"Instant",min:5,max:5000},
+ crypto:{n:"Crypto (USDT TRC20)",i:"₿",c:"#f7931a",t:"Instant – 1 hour",min:10,max:20000},
+ bank:{n:"Bank transfer",i:"🏦",c:"#475569",t:"1–2 working days",min:20,max:20000}
+};
+var LIVE={deposit:{airtel:1,tnm:1},withdraw:{airtel:1,tnm:1,crypto:1,bank:1}};
+var PLANS=[
+ {id:"standard",n:"Standard Account",tag:"Simple and flexible",min:10,fee:1,max:1000,time:"Same day",sup:"Chat support"},
+ {id:"raw",n:"Raw Spread",tag:"Lower costs for active traders",min:50,fee:.5,max:5000,time:"Within 2 hours",sup:"Priority chat support"},
+ {id:"pro",n:"Pro Account",tag:"Fastest payouts, no withdrawal fee",min:500,fee:0,max:20000,time:"Within 30 minutes",sup:"Personal account manager"},
+ {id:"cent",n:"Cent Account",tag:"Start small and learn safely",min:1,fee:2,max:200,time:"Within 24 hours",sup:"Email support"}];
+function planOf(id){return PLANS.filter(function(p){return p.id===id;})[0]||PLANS[0];}
+var P={kind:"deposit",m:null,tab:"live",opening:false,done:"",acc:null};
+S.live=[];S.liveErr="";
+function kycOk(){return !!S.profile&&S.profile.kyc_status==="approved";}
+function curAcc(){var id=P.acc||ss("tx_pacc");return S.live.filter(function(a){return a.id===id;})[0]||S.live[0]||null;}
+function feeTxt(p){return p.fee?p.fee+"%":"FREE";}
+function feats(p){return "<ul><li>Minimum deposit: <b>"+usd(p.min)+"</b></li><li>Withdrawal fee: <b>"+feeTxt(p)+"</b></li><li>Max per withdrawal: <b>"+usd(p.max)+"</b></li><li>Payouts: <b>"+p.time+"</b></li><li>"+p.sup+"</li></ul>";}
+async function loadLive(){var r=await sb.from("live_accounts").select("*").eq("user_id",S.user.id).order("created_at");S.live=r.data||[];S.liveErr=r.error?r.error.message:"";}
+function setupNote(){return S.liveErr?"<div class='note'>Accounts are not set up yet. Run <b>payments.sql</b> in the Supabase SQL editor, then refresh. ("+esc(S.liveErr)+")</div>":"";}
+async function drawHist(kind){
+ var q=sb.from("payment_requests").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(30);
+ if(kind)q=q.eq("kind",kind);var r=await q,el=$("ph");if(!el)return;
+ if(r.error){el.innerHTML="";return;}
+ if(!r.data.length){el.innerHTML="<p>No transactions yet.</p>";return;}
+ el.innerHTML="<div class='tw'><table><tr><th>Date</th><th>Type</th><th>Account</th><th>Method</th><th>Amount</th><th>Status</th><th>Ref</th></tr>"+r.data.map(function(t){
+  var pm=PM[t.method]||{n:t.method},cl=t.status==="approved"?"w":(t.status==="pending"?"":"l");
+  return "<tr><td>"+new Date(t.created_at).toLocaleDateString()+"</td><td>"+esc(t.kind)+"</td><td>"+esc(t.account_no||"")+"</td><td>"+esc(pm.n)+"</td><td>"+usd(t.amount)+"</td><td class='"+cl+"'>"+esc(t.status)+"</td><td>"+esc(t.reference)+"</td></tr>";}).join("")+"</table></div>";
+}
+/* accounts page */
+async function accInit(){P.opening=false;await loadLive();accRender();}
+function accRender(){
+ if(location.hash!=="#/accounts")return;
+ var t=P.tab,h="<h1>Accounts</h1><div class='tbs'>"+[["live","Live Accounts"],["demo","Demo Accounts"],["hist","Transaction History"]].map(function(x){return "<button type='button' data-atab='"+x[0]+"' class='"+(t===x[0]?"on":"")+"'>"+x[1]+"</button>";}).join("")+"</div>"+setupNote();
+ if(t==="live"){
+  if(!kycOk())h+="<div class='note'>🔒 Verify your identity (KYC) to open live accounts. <a href='#/kyc'>Verify now</a></div>";
+  h+="<button class='btn' type='button' id='ac-new'"+(kycOk()&&!S.liveErr?"":" disabled")+">"+(P.opening?"Cancel":"＋ Open New Live Account")+"</button>";
+  if(P.opening)h+="<h3>Choose an account type</h3>"+PLANS.map(function(p){return "<div class='plan'><h3>"+esc(p.n)+"</h3><small>"+esc(p.tag)+"</small>"+feats(p)+"<button class='btn' type='button' data-open='"+p.id+"'>Open "+esc(p.n)+"</button></div>";}).join("");
+  h+="<h3>My Live Accounts</h3>";
+  if(!S.live.length)h+="<p>You have no live accounts yet.</p>";
+  S.live.forEach(function(a){var p=planOf(a.plan);
+   h+="<div class='plan'><small>"+esc(p.n)+"</small><span class='rt'>Real</span><h2>TFX "+esc(a.number)+"</h2><small>Balance</small><div class='bigb'>"+usd(a.balance)+"</div><div class='chips'><span>Currency <b>USD</b></span><span>Withdrawal fee <b>"+feeTxt(p)+"</b></span><span>Payouts <b>"+esc(p.time)+"</b></span></div><div class='g2'><button class='btn alt' type='button' data-fund='"+a.id+"'>Fund account</button><button class='btn alt' type='button' data-wd='"+a.id+"'>Withdraw</button></div></div>";});
+ }else if(t==="demo"){
+  var d=S.accts.demo||{};
+  h+="<div class='plan'><small>Demo Account</small><span class='rt'>Virtual</span><h2>TFX "+esc(String(d.id||"").replace(/-/g,"").slice(0,8).toUpperCase())+"</h2><small>Balance</small><div class='bigb'>"+usd(d.balance)+"</div><div class='chips'><span>Currency <b>USD</b></span><span>Risk <b>None</b></span></div><div class='g2'><button class='btn' type='button' id='ac-trade'>Trade</button><button class='btn alt' type='button' id='ac-reset'>Reset balance</button></div></div>";
+ }else h+="<div id='ph'><p>Loading…</p></div>";
+ $("info").innerHTML=h;if(t==="hist")drawHist();
+}
+async function openAcc(id){
+ var r=await sb.rpc("open_live_account",{p_plan:id});if(r.error)return toast(errText(r.error));
+ toast("Account opened.");P.opening=false;await loadLive();accRender();
+}
+/* deposit / withdraw pages */
+async function payInit(k){P.kind=k;P.m=null;P.done="";P.acc=ss("tx_pacc");await loadLive();payRender();}
+function payRender(){
+ if(location.hash!=="#/"+P.kind)return;
+ var k=P.kind,dep=k==="deposit",a=curAcc(),pl=planOf(a&&a.plan),h="<h1>"+(dep?"Deposit":"Withdraw")+"</h1>"+setupNote();
+ if(!kycOk())h+="<div class='note'>🔒 Complete identity verification (KYC) to "+(dep?"deposit":"withdraw")+". <a href='#/kyc'>Verify now</a></div>";
+ if(!a){$("info").innerHTML=h+"<p>You need a live account first.</p><button class='btn' type='button' onclick=\"location.hash='#/accounts'\">Open a live account</button>";return;}
+ if(P.done)h+="<div class='note'>✅ Request received. Reference: <b>"+esc(P.done)+"</b>. "+(dep?"We will credit your account after we confirm the payment.":"We will send your money within "+esc(pl.time.toLowerCase())+" after review.")+"</div>";
+ h+="<label for='pacc'>Account</label><select id='pacc'>"+S.live.map(function(x){return "<option value='"+x.id+"'"+(x.id===a.id?" selected":"")+">"+esc(planOf(x.plan).n)+" · TFX "+esc(x.number)+" · "+usd(x.balance)+"</option>";}).join("")+"</select>";
+ h+="<h3>"+(dep?"Choose a deposit method":"Choose a withdrawal method")+"</h3><div class='pm'>"+Object.keys(PM).map(function(id){var m=PM[id],ok=LIVE[k][id];
+  return "<button type='button' class='pmc"+(P.m===id?" on":"")+"' data-pm='"+id+"'"+(ok?"":" disabled")+"><span class='ic' style='background:"+m.c+"'>"+m.i+"</span><span><b>"+m.n+"</b><small>"+(ok?(dep?"Funding":"Payout")+": "+(dep?m.t:pl.time)+" · Fee: "+(dep?"FREE":feeTxt(pl))+" · "+usd(m.min)+" – "+usd(m.max):"Coming soon")+"</small></span></button>";}).join("")+"</div>";
+ if(P.m){var m=PM[P.m];h+="<div class='plan'><h3>"+m.n+"</h3>";
+  if(dep)h+="<p>1. On your phone, send money from "+m.n+" to <b>"+PAYTO[P.m]+"</b>.<br>2. Enter the amount below and the transaction ID from the confirmation SMS.</p>";
+  h+="<label for='pa'>Amount (USD)"+(dep?" · minimum "+usd(Math.max(m.min,pl.min)):"")+"</label><input id='pa' type='number' inputmode='decimal' min='"+m.min+"' step='0.01'><div class='sub' id='pl'></div>";
+  if(m.mob)h+="<label for='pd'>"+(dep?"Transaction ID":m.n+" phone number")+"</label><input id='pd' autocomplete='off' placeholder='"+(dep?"e.g. CI261211.1204.A12345":"+265 99 123 4567")+"'>";
+  else if(P.m==="crypto")h+="<label for='pd'>USDT wallet address (TRC20 network only)</label><input id='pd' autocomplete='off' placeholder='T…'>";
+  else if(P.m==="bank")h+="<label for='pb1'>Bank name</label><input id='pb1'><label for='pb2'>Account holder name</label><input id='pb2'><label for='pb3'>Account number</label><input id='pb3' inputmode='numeric'>";
+  if(!dep)h+="<p class='sub'>Withdrawals go only to an account in your own name, matching your KYC.</p>";
+  h+="<div class='err' id='pe' role='alert'></div><button class='btn' type='button' id='pgo'"+(kycOk()&&!S.liveErr?"":" disabled")+">"+(dep?"Submit deposit":"Request withdrawal")+"</button></div>";}
+ h+="<h3>Recent "+(dep?"deposits":"withdrawals")+"</h3><div id='ph'><p>Loading…</p></div>";
+ $("info").innerHTML=h;drawHist(k);
+}
+function payCalc(){var a=parseFloat($("pa").value),m=PM[P.m],pl=planOf((curAcc()||{}).plan),t=[];
+ if(!(a>0)){$("pl").textContent="";return;}
+ if(m.mob)t.push("≈ MWK "+Math.round(a*MWK).toLocaleString("en-US")+" (MWK "+MWK+" per $1)");
+ if(P.kind==="withdraw"){var f=Math.round(a*pl.fee)/100;t.push("Fee "+usd(f)+" · you receive "+usd(a-f));}
+ $("pl").textContent=t.join(" · ");}
+async function paySubmit(){
+ var k=P.kind,dep=k==="deposit",m=PM[P.m],er=$("pe"),ac=curAcc(),pl=planOf(ac&&ac.plan),d;er.textContent="";
+ if(!kycOk())return er.textContent="Complete KYC first.";
+ var a=Math.round(parseFloat($("pa").value)*100)/100;
+ if(!(a>=m.min&&a<=m.max))return er.textContent="Amount must be between "+usd(m.min)+" and "+usd(m.max)+".";
+ if(dep&&a<pl.min)return er.textContent="The "+pl.n+" needs a minimum deposit of "+usd(pl.min)+".";
+ if(!dep&&a>pl.max)return er.textContent="The "+pl.n+" allows up to "+usd(pl.max)+" per withdrawal.";
+ if(!dep&&a>+ac.balance)return er.textContent="Not enough balance in this account.";
+ if(m.mob){d=$("pd").value.trim().replace(/[\s-]/g,"");
+  if(dep&&!/^[A-Za-z0-9.]{6,30}$/.test(d))return er.textContent="Enter the transaction ID from your confirmation SMS.";
+  if(!dep&&!/^\+?\d{9,13}$/.test(d))return er.textContent="Enter a valid phone number.";}
+ else if(P.m==="crypto"){d=$("pd").value.trim();if(!/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(d))return er.textContent="Enter a valid USDT TRC20 address (starts with T).";}
+ else{d=["pb1","pb2","pb3"].map(function(i){return $(i).value.trim();});if(d.some(function(x){return x.length<2;}))return er.textContent="Fill in all bank details.";d=d.join(" | ");}
+ var b=$("pgo");b.disabled=true;
+ var r=await sb.rpc("request_payment",{p_account:ac.id,p_kind:k,p_method:P.m,p_amount:a,p_local:m.mob?Math.round(a*MWK):null,p_dest:d});
+ b.disabled=false;if(r.error)return er.textContent=errText(r.error);
+ P.done=r.data;P.m=null;await loadLive();payRender();
+}
+$("info").addEventListener("click",async function(e){var t=e.target,b;
+ if(b=t.closest("[data-pm]")){P.m=b.dataset.pm;P.done="";payRender();return;}
+ if(t.id==="pgo")return paySubmit();
+ if(b=t.closest("[data-atab]")){P.tab=b.dataset.atab;P.opening=false;accRender();return;}
+ if(t.id==="ac-new"){P.opening=!P.opening;accRender();return;}
+ if(b=t.closest("[data-open]"))return openAcc(b.dataset.open);
+ if(b=t.closest("[data-fund]")){ss("tx_pacc",b.dataset.fund);location.hash="#/deposit";return;}
+ if(b=t.closest("[data-wd]")){ss("tx_pacc",b.dataset.wd);location.hash="#/withdraw";return;}
+ if(t.id==="ac-trade"){S.acct="demo";ss("tx_acct","demo");renderBar();location.hash="#/trade";return;}
+ if(t.id==="ac-reset"){var r=await sb.rpc("reset_demo");if(r.error)return toast(errText(r.error));await refreshAccts();toast("Demo balance reset.");accRender();}
+});
+$("info").addEventListener("input",function(e){if(e.target.id==="pa")payCalc();});
+$("info").addEventListener("change",function(e){if(e.target.id==="pacc"){P.acc=e.target.value;ss("tx_pacc",P.acc);P.m=null;P.done="";payRender();}});
+
+/* ---- downloads / install app ---- */
+var D={tab:"desktop",os:/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":"android",ev:null};
+function instBar(){
+ if(dlInstalled()||ls("tx_ib")||!D.ev||$("ibar"))return;
+ var d=document.createElement("div");d.id="ibar";
+ d.style.cssText="position:fixed;left:8px;right:8px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:14px;padding:10px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+ d.innerHTML="<span style='flex:1;font-size:14px'>Install the TAMIFX app on your device</span><button type='button' id='ibi' style='background:var(--accent);padding:10px 14px;font-size:14px'>Install</button><button type='button' id='ibx' aria-label='Close' style='background:none;color:var(--muted);padding:8px;font-size:18px;font-weight:400'>✕</button>";
+ document.body.appendChild(d);
+ $("ibx").onclick=function(){ls("tx_ib","1");d.remove();};
+ $("ibi").onclick=async function(){d.remove();if(D.ev){D.ev.prompt();try{await D.ev.userChoice;}catch(x){}D.ev=null;}};
+}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();D.ev=e;if(location.hash==="#/downloads")dlRender();if(S.user)instBar();});
+addEventListener("appinstalled",function(){D.ev=null;toast("TAMIFX installed.");if(location.hash==="#/downloads")dlRender();});
+if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});
+function dlInstalled(){try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}catch(e){return false;}}
+function dlRender(){
+ if(location.hash!=="#/downloads")return;
+ var t=D.tab,h="<h1>Downloads</h1><p>Take TAMIFX with you. It installs like an app and always shows live prices.</p><div class='tbs'>"+[["desktop","Desktop"],["mobile","Mobile"],["web","WebTrader"]].map(function(x){return "<button type='button' data-dtab='"+x[0]+"' class='"+(t===x[0]?"on":"")+"'>"+x[1]+"</button>";}).join("")+"</div>";
+ var inst=dlInstalled()?"<div class='note'>✅ You are already using the installed app.</div>":(D.ev?"<button class='btn' type='button' id='dl-inst'>Install TAMIFX</button>":"");
+ if(t==="desktop"){
+  h+="<div class='plan'><h2>TAMIFX for Desktop</h2><p>Install TAMIFX on Windows, Mac or Linux. It opens in its own window with a shortcut on your desktop, with no browser tabs.</p>"+inst
+   +(D.ev||dlInstalled()?"":"<p>In Chrome or Edge, click the <b>install icon</b> at the right end of the address bar, or open the menu <b>⋮</b> and choose <b>Install TAMIFX</b>.</p>")+"</div>";
+ }else if(t==="mobile"){
+  h+="<div class='tbs'>"+[["android","Android"],["ios","iPhone"]].map(function(x){return "<button type='button' data-dos='"+x[0]+"' class='"+(D.os===x[0]?"on":"")+"'>"+x[1]+"</button>";}).join("")+"</div>";
+  h+="<div class='plan'><h2>TAMIFX for "+(D.os==="ios"?"iPhone":"Android")+"</h2>"+inst
+   +(D.os==="ios"?"<ol><li>Open this site in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Choose <b>Add to Home Screen</b>, then tap <b>Add</b>.</li></ol>":"<ol><li>Open this site in <b>Chrome</b>.</li><li>Tap <b>Install TAMIFX</b> above, or the menu <b>⋮</b> then <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Open TAMIFX from your home screen.</li></ol>")
+   +"<div class='g2'><button class='btn alt' type='button' disabled>Google Play · Coming soon</button><button class='btn alt' type='button' disabled>App Store · Coming soon</button></div>"
+   +"<button class='btn alt' type='button' id='dl-share'>Share the link with a friend</button></div>";
+ }else{
+  h+="<div class='plan'><h2>WebTrader</h2><p>Trade right in your browser. Nothing to download, and it works on any phone or computer.</p><ul><li>Live synthetic markets, 24/7</li><li>Rise/Fall, Higher/Lower, Even/Odd and Digits contracts</li><li>Demo and live accounts in one place</li></ul><button class='btn' type='button' id='dl-web'>Open WebTrader</button></div>";
+ }
+ $("info").innerHTML=h;
+}
+$("info").addEventListener("click",async function(e){var t=e.target,b;
+ if(b=t.closest("[data-dtab]")){D.tab=b.dataset.dtab;dlRender();return;}
+ if(b=t.closest("[data-dos]")){D.os=b.dataset.dos;dlRender();return;}
+ if(t.id==="dl-web"){location.hash="#/trade";return;}
+ if(t.id==="dl-inst"&&D.ev){D.ev.prompt();try{await D.ev.userChoice;}catch(x){}D.ev=null;dlRender();return;}
+ if(t.id==="dl-share"){var u=C.SITE_URL+"/";
+  if(navigator.share){try{await navigator.share({title:"TAMIFX",text:"Trade synthetic markets 24/7 on TAMIFX",url:u});}catch(x){}}
+  else{try{await navigator.clipboard.writeText(u);toast("Link copied.");}catch(x){toast(u);}}}
+});
 
 /* ---- start ---- */
 (async function(){
