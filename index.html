@@ -691,6 +691,7 @@ var TR=(function(){
 window.draw=TR.draw;
 
 /* ---- live accounts, deposits, withdrawals ---- */
+var SERVER="TAMIFX-Live";
 var MWK=1750; /* TODO: set today's USD to MWK rate */
 var PAYTO={airtel:"0999 000 000",tnm:"0888 000 000"}; /* TODO: put your real Airtel Money and TNM Mpamba merchant numbers */
 var PM={
@@ -714,7 +715,7 @@ function kycOk(){return !!S.profile&&S.profile.kyc_status==="approved";}
 function curAcc(){var id=P.acc||ss("tx_pacc");return S.live.filter(function(a){return a.id===id;})[0]||S.live[0]||null;}
 function feeTxt(p){return p.fee?p.fee+"%":"FREE";}
 function feats(p){return "<ul><li>Minimum deposit: <b>"+usd(p.min)+"</b></li><li>Withdrawal fee: <b>"+feeTxt(p)+"</b></li><li>Max per withdrawal: <b>"+usd(p.max)+"</b></li><li>Payouts: <b>"+p.time+"</b></li><li>"+p.sup+"</li></ul>";}
-async function loadLive(){var r=await sb.from("live_accounts").select("*").eq("user_id",S.user.id).order("created_at");S.live=r.data||[];S.liveErr=r.error?r.error.message:"";}
+async function loadLive(){var r=await sb.from("live_accounts").select("id,user_id,plan,number,balance,currency,created_at,server,platform").eq("user_id",S.user.id).order("created_at");S.live=r.data||[];S.liveErr=r.error?r.error.message:"";}
 function setupNote(){return S.liveErr?"<div class='note'>Accounts are not set up yet. Run <b>payments.sql</b> in the Supabase SQL editor, then refresh. ("+esc(S.liveErr)+")</div>":"";}
 async function drawHist(kind){
  var q=sb.from("payment_requests").select("*").eq("user_id",S.user.id).order("created_at",{ascending:false}).limit(30);
@@ -726,27 +727,31 @@ async function drawHist(kind){
   return "<tr><td>"+new Date(t.created_at).toLocaleDateString()+"</td><td>"+esc(t.kind)+"</td><td>"+esc(t.account_no||"")+"</td><td>"+esc(pm.n)+"</td><td>"+usd(t.amount)+"</td><td class='"+cl+"'>"+esc(t.status)+"</td><td>"+esc(t.reference)+"</td></tr>";}).join("")+"</table></div>";
 }
 /* accounts page */
-async function accInit(){P.opening=false;await loadLive();accRender();}
+async function accInit(){P.opening=false;P.cred=null;await loadLive();accRender();}
 function accRender(){
  if(location.hash!=="#/accounts")return;
  var t=P.tab,h="<h1>Accounts</h1><div class='tbs'>"+[["live","Live Accounts"],["demo","Demo Accounts"],["hist","Transaction History"]].map(function(x){return "<button type='button' data-atab='"+x[0]+"' class='"+(t===x[0]?"on":"")+"'>"+x[1]+"</button>";}).join("")+"</div>"+setupNote();
  if(t==="live"){
   if(!kycOk())h+="<div class='note'>🔒 Verify your identity (KYC) to open live accounts. <a href='#/kyc'>Verify now</a></div>";
+  if(P.cred)h+=credCard(P.cred);
   h+="<button class='btn' type='button' id='ac-new'"+(kycOk()&&!S.liveErr?"":" disabled")+">"+(P.opening?"Cancel":"＋ Open New Live Account")+"</button>";
   if(P.opening)h+="<h3>Choose an account type</h3>"+PLANS.map(function(p){return "<div class='plan'><h3>"+esc(p.n)+"</h3><small>"+esc(p.tag)+"</small>"+feats(p)+"<button class='btn' type='button' data-open='"+p.id+"'>Open "+esc(p.n)+"</button></div>";}).join("");
   h+="<h3>My Live Accounts</h3>";
   if(!S.live.length)h+="<p>You have no live accounts yet.</p>";
   S.live.forEach(function(a){var p=planOf(a.plan);
-   h+="<div class='plan'><small>"+esc(p.n)+"</small><span class='rt'>Real</span><h2>TFX "+esc(a.number)+"</h2><small>Balance</small><div class='bigb'>"+usd(a.balance)+"</div><div class='chips'><span>Currency <b>USD</b></span><span>Withdrawal fee <b>"+feeTxt(p)+"</b></span><span>Payouts <b>"+esc(p.time)+"</b></span></div><div class='g2'><button class='btn alt' type='button' data-fund='"+a.id+"'>Fund account</button><button class='btn alt' type='button' data-wd='"+a.id+"'>Withdraw</button></div></div>";});
+   h+="<div class='plan'><small>"+esc(p.n)+"</small><span class='rt'>Real</span><h2>TFX "+esc(a.number)+"</h2><small>Balance</small><div class='bigb'>"+usd(a.balance)+"</div><div class='chips'><span>Server <b>"+esc(a.server||SERVER)+"</b></span><span>Currency <b>USD</b></span><span>Withdrawal fee <b>"+feeTxt(p)+"</b></span><span>Payouts <b>"+esc(p.time)+"</b></span></div><div class='g2'><button class='btn alt' type='button' data-fund='"+a.id+"'>Fund account</button><button class='btn alt' type='button' data-wd='"+a.id+"'>Withdraw</button></div><button class='btn alt' type='button' data-reset='"+a.id+"'>Reset password</button></div>";});
  }else if(t==="demo"){
   var d=S.accts.demo||{};
   h+="<div class='plan'><small>Demo Account</small><span class='rt'>Virtual</span><h2>TFX "+esc(String(d.id||"").replace(/-/g,"").slice(0,8).toUpperCase())+"</h2><small>Balance</small><div class='bigb'>"+usd(d.balance)+"</div><div class='chips'><span>Currency <b>USD</b></span><span>Risk <b>None</b></span></div><div class='g2'><button class='btn' type='button' id='ac-trade'>Trade</button><button class='btn alt' type='button' id='ac-reset'>Reset balance</button></div></div>";
  }else h+="<div id='ph'><p>Loading…</p></div>";
  $("info").innerHTML=h;if(t==="hist")drawHist();
 }
+function credText(c){return "TAMIFX live account\nAccount type: "+planOf(c.plan).n+"\nLogin: "+c.number+"\nPassword: "+c.password+"\nServer: "+SERVER+"\nPlatform: TAMIFX WebTrader\nCurrency: USD";}
+function credCard(c){var row=function(k,v,m){return "<div class='kv'><span>"+k+"</span><b"+(m?" style='font-family:ui-monospace,monospace'":"")+">"+esc(v)+"</b></div>";};
+ return "<div class='plan' style='border-color:var(--accent)'><h3>Your account details</h3><p>Save your password now. For your safety it is shown only once. You can make a new one any time with Reset password.</p>"+row("Account type",planOf(c.plan).n)+row("Login",c.number,1)+row("Password",c.password,1)+row("Server",SERVER)+row("Platform","TAMIFX WebTrader")+row("Currency","USD")+"<div class='g2'><button class='btn' type='button' id='cr-copy'>Copy details</button><button class='btn alt' type='button' id='cr-done'>I have saved it</button></div></div>";}
 async function openAcc(id){
  var r=await sb.rpc("open_live_account",{p_plan:id});if(r.error)return toast(errText(r.error));
- toast("Account opened.");P.opening=false;await loadLive();accRender();
+ P.cred={plan:id,number:r.data.number,password:r.data.password};P.opening=false;await loadLive();accRender();scrollTo(0,0);
 }
 /* deposit / withdraw pages */
 async function payInit(k){P.kind=k;P.m=null;P.done="";P.acc=ss("tx_pacc");await loadLive();payRender();}
@@ -801,6 +806,11 @@ $("info").addEventListener("click",async function(e){var t=e.target,b;
  if(b=t.closest("[data-open]"))return openAcc(b.dataset.open);
  if(b=t.closest("[data-fund]")){ss("tx_pacc",b.dataset.fund);location.hash="#/deposit";return;}
  if(b=t.closest("[data-wd]")){ss("tx_pacc",b.dataset.wd);location.hash="#/withdraw";return;}
+ if(b=t.closest("[data-reset]")){if(!confirm("Create a new password for this account? The old one stops working."))return;
+  var a2=S.live.filter(function(x){return x.id===b.dataset.reset;})[0],rr=await sb.rpc("reset_live_password",{p_account:b.dataset.reset});
+  if(rr.error)return toast(errText(rr.error));P.cred={plan:a2.plan,number:a2.number,password:rr.data};accRender();scrollTo(0,0);return;}
+ if(t.id==="cr-copy"&&P.cred){try{await navigator.clipboard.writeText(credText(P.cred));toast("Details copied.");}catch(x){toast("Press and hold the password to copy it.");}return;}
+ if(t.id==="cr-done"){P.cred=null;accRender();return;}
  if(t.id==="ac-trade"){S.acct="demo";ss("tx_acct","demo");renderBar();location.hash="#/trade";return;}
  if(t.id==="ac-reset"){var r=await sb.rpc("reset_demo");if(r.error)return toast(errText(r.error));await refreshAccts();toast("Demo balance reset.");accRender();}
 });
